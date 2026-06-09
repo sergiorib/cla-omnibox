@@ -1,11 +1,6 @@
+
+# Customer Lifecycle Analytics (CLA) para e-commerce de cosméticos  
 <img src="./img/capa_readme.png" />  
-
-
-Customer Lifecycle Analytics (CLA) para e-commerce de cosméticos  
-Autor: Sergio Ribeiro Cerqueira   
-Contato: sergio.rib@live.com     
-Linkedin:  [www.linkedin.com/in/sergio-ribeiro-cerqueira](https://www.linkedin.com/in/sergio-ribeiro-cerqueira)
-
 
 ![Analise de dados](https://img.shields.io/badge/Engenharia/Analise_de_dados-Ingestão/Tratamento/Transformação-C0C0C0?style=for-the-badge)
 ![Medallion Architecture](https://img.shields.io/badge/Medallion_Architecture-Bronze/Silver/Gold-C0C0C0?style=for-the-badge)
@@ -19,6 +14,7 @@ Linkedin:  [www.linkedin.com/in/sergio-ribeiro-cerqueira](https://www.linkedin.c
 ![FIGMA](https://img.shields.io/badge/FIGMA-a47e1b?style=for-the-badge&logo=Figma&logoColor=white)
 
 Conteúdo
+- [Customer Lifecycle Analytics (CLA) para e-commerce de cosméticos](#customer-lifecycle-analytics-cla-para-e-commerce-de-cosméticos)
 - [🎯OBJETIVO](#objetivo)
 - [🧱 STACK](#-stack)
 - [🗳️ PROCESSO](#️-processo)
@@ -30,6 +26,19 @@ Conteúdo
   - [5 - Construção do dashboard](#5---construção-do-dashboard)
   - [Overview da pipeline de dados](#overview-da-pipeline-de-dados)
 - [🔎  INSIGHTS](#--insights)
+- [🛠️  COMO EXECUTAR O PROJETO](#️--como-executar-o-projeto)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Instalação e Configuração](#instalação-e-configuração)
+  - [Ingestão dos dados (raw -\> bronze)](#ingestão-dos-dados-raw---bronze)
+    - [5.1. Dados de vendas](#51-dados-de-vendas)
+    - [5.2. Dados de navegação](#52-dados-de-navegação)
+    - [5.3. Dados de marketing](#53-dados-de-marketing)
+      - [5.3.1. Execução da APi de Marketing](#531-execução-da-api-de-marketing)
+      - [5.3.2. Executar o programa de ingestão de dados de marketing](#532-executar-o-programa-de-ingestão-de-dados-de-marketing)
+  - [Exploração (EDA)](#exploração-eda)
+  - [Tratamento dos dados (bronze -\> prata)](#tratamento-dos-dados-bronze---prata)
+  - [Tratamento dos dados (prata -\> ouro)](#tratamento-dos-dados-prata---ouro)
+- [📞CONTATO:](#contato)
 
 
 # 🎯OBJETIVO 
@@ -158,4 +167,87 @@ Pra finalizar, com o auxilio de especialistas das áreas especializadas em cada 
 
 A analise detalhada dos insights está neste link:   
 [Insights do projeto](./docs/readme/Insights.md)
+
+# 🛠️  COMO EXECUTAR O PROJETO
+
+Nesta seção explico o passo a passo pra configurar e executar o projeto localmente. 
+
+## Pré-requisitos
+
+Antes de começar, você precisará ter as seguintes ferramentas instaladas na sua máquina:
+* [Python](https://www.python.org/downloads/) (versão 3.10 ou superior)
+* [Poetry](https://python-poetry.org/docs/#installation) (para gerenciamento de dependências)
+* [Git](https://git-scm.com) (opcional, mas recomendado)
+
+## Instalação e Configuração
+
+1. Clone o repositório:  
+git clone [https://github.com/sergiorib/cla-omnibox.git](https://github.com/sergiorib/cla-omnibox.git)
+
+2. Vá para o diretorio do projeto  
+CD cla-omnibox
+
+3. Instale as dependências e crie o ambiente virtual usando o Poetry:  
+poetry install  
+
+4. Execute o script de configuração inicial (este script criará as pastas locais necessárias para o projeto funcionar):
+poetry run python ..\config\setup\cla_omnibox_setup.py
+
+O programa de setup irá fazer o seguinte:   
+  - Criar as pastas de dados  
+  - Copiar arquivos de template de clientes e produtos  
+      Estes arquivos contém alguns dados de clientes e produtos de anos anteriores aos que serão gerados (2024/2025).  
+  - Gerar os dados
+  Executa o programa "gerador_dados_omnibox.py" para gerar todos os dados no formato parquet conforme parametrização no arquivo "parametros_geracao_dados.xlsx" da pasta "config". 
+  - Criar os dados rais para uso na ingestão
+  Executa o programa "converte_parquet_raw.py" para transformar o parquet em dados realistas nos respectivos formatos de cada fonte (vendas, marketing e navegação) na pasta "raw".  
+
+## Ingestão dos dados (raw -> bronze)  
+
+###  5.1. Dados de vendas  
+  Executar o programa de ingestão de vendas:  
+  poetry run python .\src\ingestao\cla_omnibox_ingestao_vendas.py
+   
+ ### 5.2. Dados de navegação   
+  Executar o programa de ingestão de dados de navegação:  
+  poetry run python .\src\ingestao\cla_omnibox_ingestao_analytics.py  
+   
+###  5.3. Dados de marketing  
+  A ingestão de dados de marketing será feita através de uma API que precisa estar rodando no momento em que o programa de ingestão for chamado.  
+
+####  5.3.1. Execução da APi de Marketing
+Abra uma nova janela no powershell (ou similar) e execute: 
+poetry run uvicorn src.ingestao.cla_omnibox_ingestao_marketing_api:app --reload  
+O resultado deve ser:  
+FO:     127.0.0.1:32769 - "GET /openapi.json HTTP/1.1" 200 OK  
+Confira no browser se está no ar, abra http://127.0.0.1:8000/docs  
+
+**Mais alguns detalhes sobre a API para extração de dados de campanhas, gastos e ações.:**   
+Omnibox Marketing API 1.0.0 OAS 3.1  
+/openapi.json  
+Métodos
+GET /campaigns  
+GET /actions    
+GET /spend  
+
+####  5.3.2. Executar o programa de ingestão de dados de marketing
+Poetry run python .\src\ingestao\cla_omnibox_ingestao_marketing.py
+   
+## Exploração (EDA) 
+Executar o notebook:  .\src\cla_omnibox_exploracao.ipynb
+
+## Tratamento dos dados (bronze -> prata)
+Executar o programa: 
+Poetry run python .\src\cla_omnibox_tratamento.py
+
+## Tratamento dos dados (prata -> ouro)
+Executar o programa: 
+Poetry run python .\src\cla_omnibox_tratamento.py
+
+
+# 📞CONTATO:  
+Autor: Sergio Ribeiro Cerqueira   
+Contato: sergio.rib@live.com     
+Linkedin:  [www.linkedin.com/in/sergio-ribeiro-cerqueira](https://www.linkedin.com/in/sergio-ribeiro-cerqueira)  
+Portfólio:  [https://github.com/sergiorib/sergiorib](https://github.com/sergiorib/sergiorib)
 
