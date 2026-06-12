@@ -1,6 +1,6 @@
 
 # Customer Lifecycle Analytics (CLA) para e-commerce de cosméticos  
-<img src="./img/capa_readme.png" />  
+<img src="./img/capa_readme.avif" />  
 
 ![Analise de dados](https://img.shields.io/badge/Engenharia/Analise_de_dados-Ingestão/Tratamento/Transformação-C0C0C0?style=for-the-badge)
 ![Medallion Architecture](https://img.shields.io/badge/Medallion_Architecture-Bronze/Silver/Gold-C0C0C0?style=for-the-badge)
@@ -127,24 +127,32 @@ O dashboard está estruturado em quatro visões estratégicas que permitem uma a
 
 1.  **Visão Executiva (Executive Summary):**  
 Concentra os KPIs de alto nível (Faturamento, ROAS, Churn, CAC). Ideal para uma leitura rápida da saúde financeira e operacional.
-<img src="./img/Tela1_resumo_executivo.png" />  
+<a href="https://app.powerbi.com/view?r=eyJrIjoiNGJhMGJjNWYtM2U1YS00NWJlLTkyZmYtYzQ5YjAwODg4MjY2IiwidCI6IjNmZDRlZDcxLWNmMDUtNDJmMS05Y2ZjLWQyNGI5ZGFjZjA3MyJ9" target="_blank">
+  <img src="./img/Tela1_resumo_executivo.avif" alt="Resumo Executivo" />
+</a>
 
 2.  **Marketing & Performance:**  
    Focado na alocação de recursos por canal (Google, Facebook, Instagram, TikTok). Inclui métricas de eficiência como Payback e Retorno por Real Investido.
-<img src="./img/Tela2_Marketing.png" />  
+<a href="https://app.powerbi.com/view?r=eyJrIjoiNGJhMGJjNWYtM2U1YS00NWJlLTkyZmYtYzQ5YjAwODg4MjY2IiwidCI6IjNmZDRlZDcxLWNmMDUtNDJmMS05Y2ZjLWQyNGI5ZGFjZjA3MyJ9" target="_blank">
+  <img src="./img/Tela2_Marketing.avif" />
+</a>
 
 3. **Retenção & CRM:**  
 Utiliza segmentação RFM (Recência, Frequência e Valor) para classificar a base de clientes em perfis (Fiéis, Em Risco, Hibernando), permitindo estratégias de reativação direcionadas.
-<img src="./img/Tela3_Retencao.png" />  
+<a href="https://app.powerbi.com/view?r=eyJrIjoiNGJhMGJjNWYtM2U1YS00NWJlLTkyZmYtYzQ5YjAwODg4MjY2IiwidCI6IjNmZDRlZDcxLWNmMDUtNDJmMS05Y2ZjLWQyNGI5ZGFjZjA3MyJ9" target="_blank">
+  <img src="./img/Tela3_Retencao.avif" />
+</a>
 
 4.  **Funil de Conversão:**  
    Analisa o comportamento do usuário desde a sessão inicial até o checkout final, identificando gargalos técnicos e de experiência de compra.
-<img src="./img/Tela4_Conversao.png" />  
+<a href="https://app.powerbi.com/view?r=eyJrIjoiNGJhMGJjNWYtM2U1YS00NWJlLTkyZmYtYzQ5YjAwODg4MjY2IiwidCI6IjNmZDRlZDcxLWNmMDUtNDJmMS05Y2ZjLWQyNGI5ZGFjZjA3MyJ9" target="_blank">
+<img src="./img/Tela4_Conversao.avif" />  
+</a>
 
 [Link para a publicação do dashboard no Power BI Service)](https://app.powerbi.com/view?r=eyJrIjoiNGJhMGJjNWYtM2U1YS00NWJlLTkyZmYtYzQ5YjAwODg4MjY2IiwidCI6IjNmZDRlZDcxLWNmMDUtNDJmMS05Y2ZjLWQyNGI5ZGFjZjA3MyJ9)
 
 ## Overview da pipeline de dados
-  - <img src="./img/cla_omnibox.drawio.png" />
+  - <img src="./img/cla_omnibox.drawio.avif" />
 
 # 🔎  INSIGHTS
 Pra finalizar, com o auxilio de especialistas das áreas especializadas em cada assunto (marketing, retencão e site),  elaboro um relatório com as observações de negócio obtidas através dos dados analisados: 
